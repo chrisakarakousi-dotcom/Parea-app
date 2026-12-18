@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Parea</title>
+<meta name="description" content="Meet people in a new city, join local events, and rent or share items nearby.">
+<meta name="theme-color" content="#0B6FB8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Parea">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#fff;--card:#fff;--ink:#0D2B45;--mute:#61788C;--sea:#0B6FB8;--coral:#FF6B57;--olive:#6E9A1F;--line:#E3ECF2;--soft:#EEF6FB;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081826;--card:#0E2233;--ink:#EAF4FB;--mute:#94B2C8;--sea:#4FB3E8;--line:#1D3A52;--soft:#13304A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#081826;--card:#0E2233;--ink:#EAF4FB;--mute:#94B2C8;--sea:#4FB3E8;--line:#1D3A52;--soft:#13304A;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Bricolage Grotesque",system-ui,sans-serif;overscroll-behavior-y:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:10px 16px;max-width:520px;margin:0 auto}
+.logo{font-size:1.7rem;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,#0B6FB8,#FF6B57);-webkit-background-clip:text;background-clip:text;color:transparent}
+.app{max-width:520px;margin:0 auto;padding:0 0 96px}
+section{padding:0 14px}h2{font-size:1.15rem;margin:16px 0 8px}
+.m,.sub{color:var(--mute)}.sub{font-size:.85rem}
+input,textarea,select{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font:inherit;margin-bottom:9px}
+textarea{min-height:90px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;background:var(--sea);color:#fff}
+button:disabled{opacity:.5;cursor:not-allowed}
+.ghost{background:var(--soft);color:var(--ink)}.warm{background:linear-gradient(135deg,#FF6B57,#FF9A3C)}
+.ic{background:none;color:var(--ink);padding:6px;font-size:1.35rem;font-weight:400}
+.lnk{background:none;color:var(--mute);padding:0;font-size:.82rem;font-weight:600}
+:focus-visible{outline:3px solid #FFC845;outline-offset:2px}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:12px 2px;border-bottom:1px solid var(--line);margin:0 -14px 6px;padding-left:14px}
+.st{background:none;color:var(--ink);padding:0;font-weight:500;font-size:.75rem;width:70px;flex:none;text-align:center}
+.ring{width:66px;height:66px;border-radius:50%;padding:3px;background:conic-gradient(#FFC845,#FF6B57,#0B6FB8,#4FB3E8,#FFC845);margin:0 auto 4px}
+.ring span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:3px solid var(--bg);color:#fff;font-size:1.4rem}
+.st div:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.post{margin:0 -14px 18px}.ph,.pa{display:flex;align-items:center;gap:8px;padding:8px 14px}
+.av{width:34px;height:34px;flex:none;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:800}
+.nm{background:none;color:var(--ink);padding:0}
+.tile{aspect-ratio:1;display:grid;place-items:center;padding:28px;color:#fff;font-weight:800;text-align:center;line-height:1.2;overflow:hidden;word-break:break-word}
+.pa .lnk{margin-left:auto}
+.stack{position:relative;height:330px;margin-top:14px;touch-action:pan-y}
+.swipe{position:absolute;inset:0;display:flex;flex-direction:column;border-radius:28px;padding:24px;color:#fff;transition:transform .3s,opacity .3s;user-select:none}
+.swipe.dragging{transition:none}
+.swipe h3{font-size:1.8rem;line-height:1.1;margin:8px 0}.swipe .sub{color:#fff;opacity:.9}
+.pill{align-self:flex-start;background:rgba(255,255,255,.25);padding:3px 12px;border-radius:999px;font-weight:700}
+.acts{display:flex;gap:12px;justify-content:center;margin:16px 0}.acts button{min-width:120px;padding:13px;border-radius:999px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:.75rem;font-weight:700;padding:3px 11px;border-radius:999px;color:#fff;background:var(--sea)}.tag.Sell{background:var(--coral)}.tag.Free{background:var(--olive)}
+.ptop{display:flex;align-items:center;gap:22px;padding:18px 0 10px}.ptop .av{width:84px;height:84px;font-size:2rem}
+.stats{display:flex;flex:1;justify-content:space-around;text-align:center}.stats button{background:none;color:var(--ink);padding:0;font-weight:400}.stats b{display:block;font-size:1.15rem}
+.pbtn{display:flex;gap:8px;margin:10px 0}.pbtn button{flex:1}
+.tabs{display:flex;border-top:1px solid var(--line);margin:8px -14px 0}.tabs button{flex:1;background:none;color:var(--mute);border-radius:0;padding:12px}.tabs button[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:0 -14px}.grid .tile{padding:8px;font-size:.7rem}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-top:10px}.cal b{font-size:.72rem;color:var(--mute)}
+.cal span{padding:8px 0;border-radius:10px;background:var(--soft)}.cal .has{background:linear-gradient(135deg,#0B6FB8,#4FB3E8);color:#fff;font-weight:800}
+.bub{max-width:78%;padding:9px 13px;border-radius:18px;margin:4px 0;background:var(--soft);word-break:break-word}.bub.me{margin-left:auto;background:linear-gradient(135deg,#0B6FB8,#4FB3E8);color:#fff}
+.composer{display:flex;gap:8px;position:sticky;bottom:72px;background:var(--bg);padding:8px 0}.composer input{margin:0;border-radius:999px}
+.flag{padding:10px 12px;border-left:4px solid var(--coral);background:var(--soft);margin:8px 0;border-radius:0 12px 12px 0}.ok{border-left-color:var(--olive)}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:4px 0 env(safe-area-inset-bottom,0px)}
+nav button{background:none;color:var(--mute);flex:1;max-width:100px;padding:8px 0;font-size:1.4rem;font-weight:400;filter:grayscale(1);opacity:.6}nav button[aria-current]{filter:none;opacity:1}
+.hide{display:none!important}#note{font-size:.82rem;color:var(--mute);margin:6px 14px 0}
+.ibanner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 14px 0;font-size:.85rem}
+.ibanner button{padding:7px 13px;font-size:.82rem;flex:none}
+.auth-wrap{max-width:420px;margin:36px auto;padding:0 16px}
+.auth-hero{text-align:center;margin-bottom:24px}
+.auth-hero .logo{font-size:2.6rem}
+.auth-tabs{display:flex;gap:8px;margin-bottom:14px}
+.auth-tabs button{flex:1}
+.legal{font-size:.78rem;color:var(--mute);line-height:1.4;margin-top:12px}
+@media (prefers-reduced-motion:reduce){.swipe{transition:none}}
+</style></head><body>
+
+<!-- AUTH SCREEN (Shown when signed out) -->
+<div id="v-auth" class="auth-wrap hide">
+  <div class="auth-hero">
+    <div class="logo">Parea</div>
+    <p class="m">Meet people in a new city, join local events, and share items nearby.</p>
+  </div>
+  <div class="card">
+    <div class="auth-tabs">
+      <button id="tab-signin" data-a="authMode" data-id="signin">Sign in</button>
+      <button id="tab-signup" class="ghost" data-a="authMode" data-id="signup">Create account</button>
+    </div>
+    <div id="auth-name-wrap" class="hide">
+      <input id="auth-name" maxlength="40" autocomplete="name" placeholder="Display name (e.g. Maja)">
+    </div>
+    <input id="auth-email" type="email" autocomplete="email" placeholder="Email address">
+    <input id="auth-pass" type="password" autocomplete="current-password" placeholder="Password (min. 8 characters)">
+    <div id="auth-consent-wrap" class="hide">
+      <label class="sub" style="display:flex;gap:8px;align-items:flex-start;margin:6px 0 12px;cursor:pointer">
+        <input type="checkbox" id="auth-consent" style="width:auto;margin:3px 0 0">
+        <span>I agree to the <a href="#privacy" data-a="showPrivacy" style="color:var(--sea)">Privacy Policy &amp; Community Rules</a> (GDPR-compliant data processing).</span>
+      </label>
+    </div>
+    <button class="warm" style="width:100%" id="auth-submit" data-a="authSubmit">Sign in</button>
+    <p id="auth-msg" class="m" style="margin:10px 0 0;font-size:.85rem"></p>
+  </div>
+  <div id="privacy-box" class="card hide">
+    <div class="row"><strong>Privacy Policy &amp; Safety Rules</strong><button class="lnk" data-a="showPrivacy">Close</button></div>
+    <p class="legal"><strong>Data we store:</strong> Your account ID, display name, bio, posts, events, marketplace listings, follows, blocks, reports, and private direct messages. Messages are only readable by sender and recipient via database Row-Level Security.</p>
+    <p class="legal"><strong>Your rights (GDPR):</strong> You can export or permanently delete your account and all associated content at any time in Settings.</p>
+    <p class="legal"><strong>Safety:</strong> Always meet in public places. Harassment, spam, and illegal listings result in account suspension.</p>
+  </div>
+</div>
+
+<!-- MAIN APP SHELL (Shown when signed in) -->
+<div id="app-shell" class="hide">
+  <header class="top"><span class="logo">Parea</span><span><button class="ic" data-a="go" data-id="create" aria-label="Create">➕</button><button class="ic" data-a="go" data-id="chats" aria-label="Chats">💬</button></span></header>
+  <main class="app">
+    <div id="ibanner" class="ibanner hide"><span id="ibanner-txt">Install Parea on your phone</span><span><button class="warm" id="ibtn">Install</button> <button class="ic" id="iclose" aria-label="Dismiss" style="font-size:1rem">✕</button></span></div>
+    <p id="note"></p>
+    <section id="v-home"><div class="stories" id="stories"></div><div id="feed"></div></section>
+    <section id="v-discover" class="hide"><div class="stack" id="stack"></div><div class="acts"><button class="ghost" data-a="swipe" data-id="-1">Skip</button><button class="warm" data-a="swipe" data-id="1">Join</button></div></section>
+    <section id="v-create" class="hide"><h2>Create</h2>
+      <select id="ctype"><option>Post</option><option>Event</option><option>Listing</option></select>
+      <div id="f-Post"><textarea id="pt" maxlength="300" placeholder="What’s happening?"></textarea></div>
+      <div id="f-Event" class="hide"><input id="et" maxlength="80" placeholder="Event title"><input id="ew" type="datetime-local"><input id="ep" maxlength="80" placeholder="Place (public places are safest)"><textarea id="ed" maxlength="400" placeholder="Details"></textarea></div>
+      <div id="f-Listing" class="hide"><input id="rn" maxlength="60" placeholder="Item"><input id="rp" maxlength="30" placeholder="Price, e.g. 50 SEK / day"><select id="rk"><option>Rent</option><option>Sell</option><option>Free</option></select></div>
+      <button class="warm" id="create-btn" data-a="create">Share</button>
+    </section>
+    <section id="v-market" class="hide"><h2>Rent &amp; share anything</h2><div id="items"></div></section>
+    <section id="v-profile" class="hide"><div id="prof"></div></section>
+    <section id="v-chats" class="hide"><h2>Messages</h2><p class="sub">Private 1-on-1 messages secured by server Row-Level Security.</p><div id="chatlist"></div></section>
+    <section id="v-chat" class="hide"><div class="row"><button class="ic" data-a="go" data-id="chats" aria-label="Back">‹</button><strong id="chatname"></strong><span></span></div><div id="msgs"></div><div class="composer"><input id="mt" maxlength="500" placeholder="Message…"><button data-a="send">Send</button></div></section>
+    <section id="v-settings" class="hide"><h2>Settings</h2>
+      <div class="card"><strong>Display name</strong><input id="myname" maxlength="40" placeholder="Your name"><button data-a="saveProfile">Save profile</button></div>
+      <div class="card"><strong>Bio</strong><textarea id="bio" maxlength="150" placeholder="Tell people a bit about you"></textarea><button data-a="saveProfile">Save bio</button></div>
+      <div class="card"><strong>Appearance</strong><select id="theme"><option value="">Match my device</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+      <div class="card"><strong>Blocked users</strong><div id="blocked-list" class="sub"></div></div>
+      <div class="card"><strong>Account &amp; GDPR</strong>
+        <p class="m" id="acct-email"></p>
+        <div class="pbtn">
+          <button class="ghost" data-a="signOut">Sign out</button>
+          <button class="ghost" data-a="exportData">Export my data</button>
+        </div>
+        <button class="warm" style="width:100%;margin-top:6px" data-a="deleteAccount" id="del-acct">Delete account &amp; all data</button>
+      </div>
+    </section>
+  </main>
+  <nav><button data-a="go" data-id="home" aria-label="Home">🏠</button><button data-a="go" data-id="discover" aria-label="Discover events">🧭</button><button data-a="go" data-id="market" aria-label="Market">🛍️</button><button data-a="go" data-id="profile" aria-label="Profile">👤</button></nav>
+</div>
+
+<script>
+// ============================================================================
+// 1. SUPABASE CONFIGURATION (Replace with your Project URL & Publishable Anon Key)
+// Never put your service_role key in client-side code!
+// ============================================================================
+const SUPABASE_URL = "https://kyswnljgpcklwdapupss.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_jupFf7BMjuLCRqTFooP9Qg_8kvXygJu";
+
+const isConfigured = SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 20;
+const sb = isConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls = {
+  get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+const GR = ["#0B6FB8,#4FB3E8","#FF6B57,#FFB347","#6E9A1F,#B5D35A","#6C4BD8,#B18CFF","#E8467C,#FF9AB8","#0E9C8E,#5ED3C4"];
+const hue = s => [...String(s)].reduce((a, c) => a + c.charCodeAt(0), 0) % GR.length;
+const bg = s => `background:linear-gradient(135deg,${GR[hue(s)]})`;
+const fmt = t => new Date(t).toLocaleString("en-GB", {weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+
+let user = null;
+let authMode = "signin";
+let S = { events: [], posts: [], items: [], follows: [], msgs: [], profiles: [], blocks: [] };
+let skipped = ls.get("skip", []);
+let hidden = ls.get("hid", []);
+let view = "home", prof = null, ptab = "posts", chatWith = null, pend = {}, swiping = false;
+
+// Theme setup
+const th = ls.get("theme", "");
+if (th) document.documentElement.dataset.theme = th;
+$("theme").value = th;
+$("theme").onchange = e => {
+  const v = e.target.value;
+  ls.set("theme", v);
+  v ? document.documentElement.dataset.theme = v : delete document.documentElement.dataset.theme;
+};
+$("ctype").onchange = e => ["Post","Event","Listing"].forEach(t => $("f-" + t).classList.toggle("hide", t !== e.target.value));
+
+// Helpers for profiles, blocks, and visibility
+const blockedIds = () => new Set(S.blocks.map(b => b.blocked_id));
+const vis = arr => arr.filter(x => !hidden.includes(x.id) && !blockedIds().has(x.user_id));
+const profOf = uid => S.profiles.find(p => p.id === uid) || {};
+const nm = uid => uid === user?.id ? (profOf(uid).display_name || "You") : (profOf(uid).display_name || "Member");
+const av = (uid, s = "") => `<span class="av" style="${bg(uid)}${s}">${esc((nm(uid)[0] || "P").toUpperCase())}</span>`;
+
+// Client-side rate limit guard (backed by Postgres rate-limit trigger on the server)
+const rateLog = {};
+function checkClientRate(action, maxPerMin = 10) {
+  const now = Date.now();
+  rateLog[action] = (rateLog[action] || []).filter(t => now - t < 60000);
+  if (rateLog[action].length >= maxPerMin) {
+    $("note").textContent = "You’re doing that too fast. Please wait a minute.";
+    return false;
+  }
+  rateLog[action].push(now);
+  return true;
+}
+
+// ============================================================================
+// 2. AUTHENTICATION FLOW
+// ============================================================================
+function showAuthScreen(msg = "") {
+  $("app-shell").classList.add("hide");
+  $("v-auth").classList.remove("hide");
+  if (!isConfigured) {
+    $("auth-msg").innerHTML = 'Setup required: add your <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> in <code>index.html</code> and run <code>schema.sql</code> in Supabase.';
+    $("auth-submit").disabled = true;
+  } else {
+    $("auth-msg").textContent = msg;
+  }
+}
+
+function showAppShell() {
+  $("v-auth").classList.add("hide");
+  $("app-shell").classList.remove("hide");
+  $("acct-email").textContent = `Signed in as ${user.email}`;
+}
+
+async function handleAuthSubmit() {
+  if (!sb) return;
+  const email = $("auth-email").value.trim();
+  const password = $("auth-pass").value;
+  const displayName = $("auth-name").value.trim();
+
+  if (!email || password.length < 8) {
+    $("auth-msg").textContent = "Enter a valid email and a password of at least 8 characters.";
+    return;
+  }
+  if (authMode === "signup") {
+    if (!displayName) {
+      $("auth-msg").textContent = "Please enter a display name.";
+      return;
+    }
+    if (!$("auth-consent").checked) {
+      $("auth-msg").textContent = "Please accept the Privacy Policy & Community Rules.";
+      return;
+    }
+  }
+
+  $("auth-submit").disabled = true;
+  $("auth-msg").textContent = authMode === "signup" ? "Creating account…" : "Signing in…";
+
+  try {
+    if (authMode === "signup") {
+      const { data, error } = await sb.auth.signUp({
+        email,
+        password,
+        options: { data: { display_name: displayName } }
+      });
+      if (error) throw error;
+      if (!data.session) {
+        $("auth-msg").textContent = "Check your email to confirm your account, then sign in.";
+      }
+    } else {
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+    }
+  } catch (err) {
+    $("auth-msg").textContent = err.message || "Authentication failed.";
+  } finally {
+    $("auth-submit").disabled = false;
+  }
+}
+
+// ============================================================================
+// 3. DATA LOADING & REALTIME SUBSCRIPTIONS (RLS-Protected)
+// ============================================================================
+async function loadAll() {
+  if (!sb || !user) return;
+  const [pRes, postRes, evRes, itemRes, folRes, msgRes, blkRes] = await Promise.all([
+    sb.from("profiles").select("*"),
+    sb.from("posts").select("*").order("created_at", { ascending: false }).limit(200),
+    sb.from("events").select("*").order("starts_at", { ascending: true }).limit(200),
+    sb.from("listings").select("*").order("created_at", { ascending: false }).limit(200),
+    sb.from("follows").select("*"),
+    sb.from("messages").select("*").order("created_at", { ascending: true }).limit(500),
+    sb.from("blocks").select("*").eq("blocker_id", user.id)
+  ]);
+
+  if (pRes.data) S.profiles = pRes.data;
+  if (postRes.data) S.posts = postRes.data;
+  if (evRes.data) S.events = evRes.data;
+  if (itemRes.data) S.items = itemRes.data;
+  if (folRes.data) S.follows = folRes.data;
+  if (msgRes.data) S.msgs = msgRes.data;
+  if (blkRes.data) S.blocks = blkRes.data;
+
+  // Ensure current user has a profile row
+  if (!S.profiles.find(p => p.id === user.id)) {
+    const fallbackName = user.user_metadata?.display_name || user.email.split("@")[0];
+    await sb.from("profiles").upsert({ id: user.id, display_name: fallbackName, bio: "" });
+    const { data } = await sb.from("profiles").select("*");
+    if (data) S.profiles = data;
+  }
+  render();
+}
+
+let channel = null;
+function subscribeRealtime() {
+  if (!sb || channel) return;
+  channel = sb.channel("parea-live")
+    .on("postgres_changes", { event: "*", schema: "public" }, () => loadAll())
+    .subscribe();
+}
+
+// ============================================================================
+// 4. UI RENDERING & GESTURES
+// ============================================================================
+const ctl = (table, row) => row.user_id === user?.id
+  ? `<button class="lnk" data-a="del" data-id="${table}|${esc(row.id)}">${pend[row.id] ? "Tap again to delete" : "Delete"}</button>`
+  : `<button class="lnk" data-a="report" data-id="${table}|${esc(row.id)}|${esc(row.user_id)}">Report</button>`;
+
+const deck = () => vis(S.events)
+  .filter(e => new Date(e.starts_at).getTime() > Date.now() && e.user_id !== user?.id && !(e.going || []).includes(user?.id) && !skipped.includes(e.id))
+  .sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at));
+
+const tile = p => `<div class="tile" style="${bg(p.id)};font-size:${p.body.length < 60 ? 1.6 : p.body.length < 140 ? 1.15 : .9}rem">${esc(p.body)}</div>`;
+
+function bindSwipe() {
+  const c = $("sc"); if (!c) return;
+  let startX = 0, dx = 0, active = false;
+  const finish = async d => {
+    active = false; swiping = true; c.classList.remove("dragging");
+    c.style.transform = `translateX(${d * 120}%) rotate(${d * 10}deg)`; c.style.opacity = 0;
+    const e = deck()[0];
+    setTimeout(async () => {
+      if (e) {
+        if (d > 0) {
+          await sb.rpc("toggle_event_rsvp", { p_event_id: e.id });
+          await loadAll();
+        } else {
+          skipped.push(e.id); ls.set("skip", skipped);
+        }
+      }
+      swiping = false; render();
+    }, 260);
+  };
+  c.addEventListener("pointerdown", ev => {
+    if (swiping || ev.button > 0) return;
+    active = true; startX = ev.clientX; dx = 0; c.classList.add("dragging"); c.setPointerCapture(ev.pointerId);
+  });
+  c.addEventListener("pointermove", ev => {
+    if (!active) return;
+    dx = ev.clientX - startX;
+    c.style.transform = `translateX(${dx}px) rotate(${dx * .04}deg)`;
+    c.style.opacity = Math.max(.35, 1 - Math.abs(dx) / 320);
+  });
+  const end = () => {
+    if (!active) return;
+    if (Math.abs(dx) > 85) finish(dx > 0 ? 1 : -1);
+    else { active = false; c.classList.remove("dragging"); c.style.transform = ""; c.style.opacity = ""; }
+  };
+  c.addEventListener("pointerup", end); c.addEventListener("pointercancel", end);
+}
+
+function render() {
+  if (!user) return;
+  document.querySelectorAll("main section").forEach(s => s.classList.toggle("hide", s.id !== "v-" + view));
+  document.querySelectorAll("nav button").forEach(b => b.toggleAttribute("aria-current", b.dataset.id === view || (view === "profile" && b.dataset.id === "profile")));
+
+  $("stories").innerHTML = `<button class="st" data-a="go" data-id="create"><div class="ring" style="background:var(--line)"><span style="background:var(--soft);color:var(--ink)">＋</span></div><div>Your event</div></button>` +
+    deck().slice(0, 12).map(e => `<button class="st" data-a="go" data-id="discover"><div class="ring"><span style="${bg(e.id)}">🎉</span></div><div>${esc(e.title)}</div></button>`).join("");
+
+  $("feed").innerHTML = vis(S.posts).map(p => {
+    const L = p.likes || [];
+    return `<article class="post"><div class="ph">${av(p.user_id)}<button class="nm" data-a="prof" data-id="${esc(p.user_id)}">${esc(nm(p.user_id))}</button><span class="sub">${esc(fmt(p.created_at))}</span></div>${tile(p)}<div class="pa"><button class="ic" data-a="like" data-id="${esc(p.id)}" aria-label="Like">${L.includes(user.id) ? "❤️" : "🤍"}</button><strong>${L.length} like${L.length === 1 ? "" : "s"}</strong>${ctl("posts", p)}</div></article>`;
+  }).join("") || '<p class="m">No posts yet. Tap ➕ to share the first one.</p>';
+
+  const e = deck()[0];
+  $("stack").innerHTML = e
+    ? `<div class="swipe" id="sc" style="${bg(e.id)}"><span class="pill">${esc(fmt(e.starts_at))}</span><h3>${esc(e.title)}</h3><span class="sub">📍 ${esc(e.place)}</span><p>${esc(e.description || "")}</p><div class="row sub" style="margin-top:auto"><span>by ${esc(nm(e.user_id))} · ${(e.going || []).length} going</span></div></div>`
+    : `<div class="swipe" style="background:var(--soft);color:var(--ink)"><h3>No more events right now.</h3><p class="m">Create one with ➕ and others can join you.</p></div>`;
+  bindSwipe();
+
+  $("items").innerHTML = vis(S.items).map(i => `<div class="card"><div class="row"><strong>${esc(i.title)}</strong><span class="tag ${esc(i.kind)}">${esc(i.kind)}</span></div><div class="row sub"><span>${esc(i.price)} · <button class="lnk" data-a="prof" data-id="${esc(i.user_id)}">${esc(nm(i.user_id))}</button></span>${ctl("listings", i)}</div></div>`).join("") || '<p class="m">Nothing listed yet. Tap ➕ to list something.</p>';
+
+  if (view === "profile") renderProf();
+  if (view === "chats") renderChats();
+  if (view === "chat") renderChat();
+  if (view === "settings") renderSettings();
+}
+
+function renderProf() {
+  const u = prof || user.id, mine = u === user.id;
+  const P = vis(S.posts).filter(p => p.user_id === u);
+  const fers = S.follows.filter(f => f.following_id === u);
+  const fing = S.follows.filter(f => f.follower_id === u);
+  const iF = S.follows.find(f => f.follower_id === user.id && f.following_id === u);
+  const isBlocked = blockedIds().has(u);
+  const bio = profOf(u).bio || "";
+
+  let body = "";
+  if (ptab === "posts") {
+    body = P.length ? `<div class="grid">${P.map(tile).join("")}</div>` : '<p class="m">No posts yet.</p>';
+  } else if (ptab === "following") {
+    body = fing.map(f => `<div class="ph" style="padding:8px 0">${av(f.following_id)}<button class="nm" data-a="prof" data-id="${esc(f.following_id)}">${esc(nm(f.following_id))}</button></div>`).join("") || '<p class="m">Not following anyone yet.</p>';
+  } else {
+    const ev = vis(S.events).filter(x => x.user_id === u || (x.going || []).includes(u));
+    const n = new Date(), y = n.getFullYear(), m = n.getMonth();
+    const f = (new Date(y, m, 1).getDay() + 6) % 7, d = new Date(y, m + 1, 0).getDate();
+    const on = k => ev.some(x => { const w = new Date(x.starts_at); return w.getFullYear() === y && w.getMonth() === m && w.getDate() === k; });
+    body = `<h2>${n.toLocaleString("en-GB", { month: "long", year: "numeric" })}</h2><div class="cal">${"MTWTFSS".split("").map(c => `<b>${c}</b>`).join("")}${"<i></i>".repeat(f)}${Array.from({ length: d }, (_, i) => `<span class="${on(i + 1) ? "has" : ""}">${i + 1}</span>`).join("")}</div><h2>Coming up</h2>` +
+      (ev.filter(x => new Date(x.starts_at).getTime() > Date.now()).map(x => `<div class="card"><div class="sub">${esc(fmt(x.starts_at))}</div><strong>${esc(x.title)}</strong><div class="row sub"><span>📍 ${esc(x.place)}</span>${mine && x.user_id !== user.id ? `<button class="lnk" data-a="leave" data-id="${esc(x.id)}">Leave</button>` : ""}</div></div>`).join("") || '<p class="m">No upcoming events. Swipe in 🧭 to join some.</p>');
+  }
+
+  $("prof").innerHTML = `<div class="ptop">${av(u)}<div class="stats"><div><b>${P.length}</b>posts</div><div><b>${fers.length}</b>followers</div><button data-a="ptab" data-id="following"><b>${fing.length}</b>following</button></div></div>
+  <div class="row"><strong>${esc(nm(u))}</strong>${!mine ? `<button class="lnk" data-a="blockUser" data-id="${esc(u)}">${isBlocked ? "Unblock" : "Block user"}</button>` : ""}</div>
+  <p style="margin:4px 0">${esc(bio)}</p>
+  <div class="pbtn">${mine
+    ? '<button class="ghost" data-a="go" data-id="settings">Edit profile</button><button class="ghost" data-a="go" data-id="settings">Settings</button>'
+    : `<button ${iF ? 'class="ghost"' : ''} data-a="follow" data-id="${esc(u)}">${iF ? "Following" : "Follow"}</button><button class="ghost" data-a="dm" data-id="${esc(u)}">Message</button>`}</div>
+  <div class="tabs">${[["posts", "▦ Posts"], ["calendar", "📅 Calendar"], ["following", "Following"]].map(([k, l]) => `<button data-a="ptab" data-id="${k}" ${ptab === k ? "aria-current" : ""}>${l}</button>`).join("")}</div>${body}`;
+}
+
+function renderChats() {
+  const b = blockedIds();
+  const others = [...new Set(S.msgs
+    .filter(x => x.sender_id === user.id || x.recipient_id === user.id)
+    .sort((a, z) => new Date(z.created_at) - new Date(a.created_at))
+    .map(x => x.sender_id === user.id ? x.recipient_id : x.sender_id)
+    .filter(uid => !b.has(uid)))];
+
+  $("chatlist").innerHTML = others.map(u => {
+    const l = S.msgs.filter(x => (x.sender_id === u && x.recipient_id === user.id) || (x.sender_id === user.id && x.recipient_id === u))
+      .sort((a, z) => new Date(z.created_at) - new Date(a.created_at))[0];
+    return `<button class="ph nm" style="width:100%;padding:10px 0;text-align:left" data-a="dm" data-id="${esc(u)}">${av(u)}<span><strong>${esc(nm(u))}</strong><div class="sub">${esc(l.body.slice(0, 50))}</div></span></button>`;
+  }).join("") || '<p class="m">No messages yet. Open someone’s profile and tap Message.</p>';
+}
+
+function renderChat() {
+  $("chatname").textContent = nm(chatWith);
+  $("msgs").innerHTML = S.msgs
+    .filter(x => (x.sender_id === chatWith && x.recipient_id === user.id) || (x.sender_id === user.id && x.recipient_id === chatWith))
+    .map(x => `<div class="bub ${x.sender_id === user.id ? "me" : ""}">${esc(x.body)}</div>`).join("");
+}
+
+function renderSettings() {
+  const p = profOf(user.id);
+  $("myname").value = p.display_name || "";
+  $("bio").value = p.bio || "";
+  $("blocked-list").innerHTML = S.blocks.length
+    ? S.blocks.map(b => `<div class="row" style="padding:6px 0"><span>${esc(nm(b.blocked_id))}</span><button class="lnk" data-a="blockUser" data-id="${esc(b.blocked_id)}">Unblock</button></div>`).join("")
+    : "No blocked users.";
+}
+
+// ============================================================================
+// 5. USER ACTIONS (Server-Validated)
+// ============================================================================
+const A = {
+  authMode(m) {
+    authMode = m;
+    $("tab-signin").classList.toggle("ghost", m !== "signin");
+    $("tab-signup").classList.toggle("ghost", m !== "signup");
+    $("auth-name-wrap").classList.toggle("hide", m !== "signup");
+    $("auth-consent-wrap").classList.toggle("hide", m !== "signup");
+    $("auth-submit").textContent = m === "signup" ? "Create account" : "Sign in";
+    $("auth-pass").autocomplete = m === "signup" ? "new-password" : "current-password";
+    $("auth-msg").textContent = "";
+  },
+  showPrivacy() { $("privacy-box").classList.toggle("hide"); },
+  authSubmit() { handleAuthSubmit(); },
+
+  go(v) { view = v; if (v === "profile") prof = null; $("note").textContent = ""; render(); scrollTo(0, 0); },
+  prof(u) { prof = u; ptab = "posts"; view = "profile"; render(); scrollTo(0, 0); },
+  ptab(t) { ptab = t; render(); },
+
+  async like(id) {
+    if (!checkClientRate("like", 30)) return;
+    await sb.rpc("toggle_post_like", { p_post_id: id });
+    await loadAll();
+  },
+
+  async del(k) {
+    const [table, id] = k.split("|");
+    if (!pend[id]) {
+      pend[id] = 1; render();
+      setTimeout(() => { delete pend[id]; render(); }, 3000);
+      return;
+    }
+    const { error } = await sb.from(table).delete().eq("id", id).eq("user_id", user.id);
+    if (error) $("note").textContent = error.message;
+    await loadAll();
+  },
+
+  async report(k) {
+    const [targetType, targetId, reportedUserId] = k.split("|");
+    hidden.push(targetId); ls.set("hid", hidden); render();
+    await sb.from("reports").insert({
+      reporter_id: user.id,
+      reported_user_id: reportedUserId,
+      target_type: targetType,
+      target_id: targetId,
+      reason: "User flagged content"
+    });
+    $("note").textContent = "Reported and hidden from your feed.";
+  },
+
+  async blockUser(targetUid) {
+    if (!targetUid || targetUid === user.id) return;
+    const existing = S.blocks.find(b => b.blocked_id === targetUid);
+    if (existing) {
+      await sb.from("blocks").delete().eq("id", existing.id);
+      $("note").textContent = "User unblocked.";
+    } else {
+      await sb.from("blocks").insert({ blocker_id: user.id, blocked_id: targetUid });
+      $("note").textContent = "User blocked. Their posts, events, and messages are now hidden.";
+    }
+    await loadAll();
+  },
+
+  swipe(d) {
+    d = +d;
+    const e = deck()[0];
+    if (!e || swiping) return;
+    swiping = true;
+    const c = $("sc");
+    if (c) { c.style.transform = `translateX(${d * 120}%) rotate(${d * 10}deg)`; c.style.opacity = 0; }
+    setTimeout(async () => {
+      if (d > 0) {
+        await sb.rpc("toggle_event_rsvp", { p_event_id: e.id });
+        await loadAll();
+      } else {
+        skipped.push(e.id); ls.set("skip", skipped);
+      }
+      swiping = false; render();
+    }, 260);
+  },
+
+  async leave(id) {
+    await sb.rpc("toggle_event_rsvp", { p_event_id: id });
+    await loadAll();
+  },
+
+  async follow(targetUid) {
+    const existing = S.follows.find(f => f.follower_id === user.id && f.following_id === targetUid);
+    if (existing) {
+      await sb.from("follows").delete().eq("id", existing.id);
+    } else {
+      await sb.from("follows").insert({ follower_id: user.id, following_id: targetUid });
+    }
+    await loadAll();
+  },
+
+  dm(u) {
+    if (blockedIds().has(u)) { $("note").textContent = "Unblock this user first to message them."; return; }
+    chatWith = u; view = "chat"; render();
+  },
+
+  async send() {
+    const text = $("mt").value.trim();
+    if (!text || !chatWith || !checkClientRate("msg", 20)) return;
+    $("mt").value = "";
+    const { error } = await sb.from("messages").insert({
+      sender_id: user.id,
+      recipient_id: chatWith,
+      body: text
+    });
+    if (error) $("note").textContent = error.message;
+    await loadAll();
+  },
+
+  async saveProfile() {
+    const displayName = $("myname").value.trim();
+    const bio = $("bio").value.trim();
+    if (!displayName) { $("note").textContent = "Display name cannot be empty."; return; }
+    const { error } = await sb.from("profiles").upsert({
+      id: user.id,
+      display_name: displayName,
+      bio
+    });
+    $("note").textContent = error ? error.message : "Profile updated.";
+    await loadAll();
+  },
+
+  async create() {
+    if (!checkClientRate("create", 8)) return;
+    const t = $("ctype").value;
+    $("create-btn").disabled = true;
+    try {
+      if (t === "Post") {
+        const body = $("pt").value.trim();
+        if (!body) return;
+        const { error } = await sb.from("posts").insert({ user_id: user.id, body });
+        if (error) throw error;
+        $("pt").value = "";
+      }
+      if (t === "Event") {
+        const title = $("et").value.trim();
+        const startsAt = new Date($("ew").value).toISOString();
+        const place = $("ep").value.trim();
+        if (!title || !place || new Date(startsAt).getTime() < Date.now()) {
+          $("note").textContent = "Add a title, a place, and a future date.";
+          return;
+        }
+        const { error } = await sb.from("events").insert({
+          user_id: user.id, title, starts_at: startsAt, place, description: $("ed").value.trim()
+        });
+        if (error) throw error;
+        ["et", "ew", "ep", "ed"].forEach(i => $(i).value = "");
+      }
+      if (t === "Listing") {
+        const title = $("rn").value.trim();
+        if (!title) return;
+        const { error } = await sb.from("listings").insert({
+          user_id: user.id, title, price: $("rp").value.trim() || "Ask", kind: $("rk").value
+        });
+        if (error) throw error;
+        $("rn").value = $("rp").value = "";
+      }
+      $("note").textContent = "Shared.";
+      A.go(t === "Post" ? "home" : t === "Event" ? "profile" : "market");
+      await loadAll();
+    } catch (err) {
+      $("note").textContent = err.message || "Could not save.";
+    } finally {
+      $("create-btn").disabled = false;
+    }
+  },
+
+  async signOut() {
+    if (channel) { sb.removeChannel(channel); channel = null; }
+    await sb.auth.signOut();
+  },
+
+  async exportData() {
+    const mine = {
+      profile: profOf(user.id),
+      posts: S.posts.filter(x => x.user_id === user.id),
+      events: S.events.filter(x => x.user_id === user.id),
+      listings: S.items.filter(x => x.user_id === user.id),
+      messages: S.msgs.filter(x => x.sender_id === user.id || x.recipient_id === user.id)
+    };
+    const blob = new Blob([JSON.stringify(mine, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "parea-my-data.json";
+    a.click();
+  },
+
+  async deleteAccount() {
+    if (!pend.delAcct) {
+      pend.delAcct = 1;
+      $("del-acct").textContent = "Tap again to permanently delete your account";
+      setTimeout(() => { delete pend.delAcct; $("del-acct").textContent = "Delete account & all data"; }, 4000);
+      return;
+    }
+    const { error } = await sb.rpc("delete_own_account");
+    if (error) {
+      $("note").textContent = error.message;
+      return;
+    }
+    localStorage.clear();
+    await sb.auth.signOut();
+  }
+};
+
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-a]");
+  if (b && A[b.dataset.a]) { ev.preventDefault(); A[b.dataset.a](b.dataset.id); }
+});
+$("mt").addEventListener("keydown", e => { if (e.key === "Enter") A.send(); });
+$("auth-pass").addEventListener("keydown", e => { if (e.key === "Enter") A.authSubmit(); });
+
+// PWA Install Prompt & iOS Banner
+let deferredPrompt = null;
+const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+if (!isStandalone && !ls.get("hide_ibanner", false)) {
+  if (isIOS) {
+    $("ibanner-txt").innerHTML = "Install Parea: tap <b>Share</b> (□↑) then <b>Add to Home Screen</b>";
+    $("ibtn").classList.add("hide");
+    $("ibanner").classList.remove("hide");
+  }
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault(); deferredPrompt = e;
+    $("ibanner").classList.remove("hide");
+  });
+}
+$("ibtn").onclick = async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $("ibanner").classList.add("hide"); };
+$("iclose").onclick = () => { $("ibanner").classList.add("hide"); ls.set("hide_ibanner", true); };
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+
+// Boot Auth Session
+(async () => {
+  if (!sb) { showAuthScreen(); return; }
+  const { data: { session } } = await sb.auth.getSession();
+  if (session?.user) {
+    user = session.user;
+    showAppShell();
+    await loadAll();
+    subscribeRealtime();
+  } else {
+    showAuthScreen();
+  }
+  sb.auth.onAuthStateChange(async (_event, newSession) => {
+    user = newSession?.user || null;
+    if (user) {
+      showAppShell();
+      await loadAll();
+      subscribeRealtime();
+    } else {
+      showAuthScreen();
+    }
+  });
+})();
+</script></body></html>

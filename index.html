@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Bodoni+Moda:wght@600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#fff;--card:#fff;--ink:#0D2B45;--mute:#61788C;--sea:#0B6FB8;--coral:#FF6B57;--olive:#6E9A1F;--line:#E3ECF2;--soft:#EEF6FB;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -344,19 +344,55 @@ nav button{background:none;color:var(--mute);flex:1;max-width:100px;padding:8px 
   }
 </style>
 
+
+<style id="parea-exact-brand-direction">
+  .brand-lockup { gap:9px!important; align-items:center!important; }
+  .brand-mark { width:42px!important; height:46px!important; overflow:visible; flex:none; }
+  .brand-word { font-family:"Bodoni Moda",Georgia,serif!important; font-size:2.05rem!important; font-weight:800!important; letter-spacing:-.075em!important; color:#26372F!important; }
+  .brand-period { color:#C58D70!important; }
+  .top .brand-mark { width:30px!important;height:34px!important; }
+  .top .brand-word { font-size:1.75rem!important; }
+  .auth-hero .brand-lockup { gap:12px!important; }
+  .auth-hero .brand-mark { width:58px!important;height:64px!important; }
+  .auth-hero .brand-word { font-size:3.25rem!important; }
+  .brand-slogan { margin:5px 0 12px!important; color:#71816D!important; font-size:.72rem!important; font-weight:600!important; letter-spacing:.24em!important; }
+  #brand-splash { background:#F4F1EA!important; color:#26372F!important; animation:splash-away .85s ease 3.35s forwards!important; }
+  .splash-content { gap:0; animation:brand-arrive 1.15s cubic-bezier(.2,.8,.2,1) .15s both!important; }
+  .splash-mark { width:116px!important;height:128px!important;margin-bottom:22px!important; filter:drop-shadow(0 10px 24px rgba(38,55,47,.09)); }
+  .splash-word { font-family:"Bodoni Moda",Georgia,serif!important; font-size:5.1rem!important; font-weight:800!important; letter-spacing:-.085em!important; }
+  .splash-word span { color:#C58D70!important; }
+  .splash-tagline { margin-top:17px!important; color:#71816D!important; font-size:.72rem!important; letter-spacing:.27em!important; font-weight:600!important; animation:tagline-in .65s ease 1.85s both!important; }
+  .splash-orbit { width:min(92vw,650px)!important; background:radial-gradient(circle,rgba(197,141,112,.16),rgba(197,141,112,0) 69%)!important; animation:orbit-breathe 3.1s ease-in-out infinite alternate!important; }
+  @keyframes brand-arrive { 0% { opacity:0; transform:translateY(24px) scale(.91); filter:blur(5px); } 65% { opacity:1; transform:translateY(-3px) scale(1.015); filter:blur(0); } 100% { opacity:1; transform:translateY(0) scale(1); filter:blur(0); } }
+  @keyframes tagline-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes splash-away { to { opacity:0; visibility:hidden; pointer-events:none; } }
+  @media (prefers-color-scheme:dark) {
+    :root:not([data-theme="light"]) #brand-splash { background:#171C19!important; color:#F0EEE7!important; }
+    :root:not([data-theme="light"]) .splash-mark path:last-child { fill:#171C19; }
+    :root:not([data-theme="light"]) .brand-word { color:#F0EEE7!important; }
+  }
+  :root[data-theme="dark"] #brand-splash { background:#171C19!important; color:#F0EEE7!important; }
+  :root[data-theme="dark"] .splash-mark path:last-child { fill:#171C19; }
+  :root[data-theme="dark"] .brand-word { color:#F0EEE7!important; }
+  @media (prefers-reduced-motion:reduce) {
+    #brand-splash,.splash-content,.splash-mark,.splash-tagline,.splash-orbit { animation:none!important; }
+    #brand-splash { display:none!important; }
+  }
+</style>
+
 </head><body>
 <div id="brand-splash" aria-label="Parea loading" role="status">
   <div class="splash-orbit"></div>
   <div class="splash-content">
-    <svg class="splash-mark" viewBox="0 0 48 48" aria-hidden="true">
-      <circle cx="15" cy="10" r="5.2" fill="#26372F"/>
-      <circle cx="32.5" cy="10" r="5.2" fill="#A8755E"/>
-      <path d="M7.8 20.2c0-5.2 4.1-8.1 9.2-8.1 5.7 0 9.6 3.7 9.6 9.2 0 7.1-4.8 14.1-10.2 20.2C10.7 34.8 7.8 27.5 7.8 20.2Z" fill="#26372F"/>
-      <path d="M40.2 20.2c0-5.2-4.1-8.1-9.2-8.1-5.7 0-9.6 3.7-9.6 9.2 0 7.1 4.8 14.1 10.2 20.2 5.7-6.7 8.6-14 8.6-21.3Z" fill="#A8755E"/>
-      <path d="M23.9 18.1c-2.1 3.8-2.1 8.2-.1 12.8 2-4.6 2-9 .1-12.8Z" fill="#F4F1EA"/>
-    </svg>
+    <svg class="splash-mark" viewBox="0 0 100 110" aria-hidden="true">
+  <circle cx="27" cy="13" r="9.5" fill="#26372F"/>
+  <circle cx="70" cy="13" r="9.5" fill="#C58D70"/>
+  <path d="M8 43 C8 29 20 24 35 24 C50 24 61 34 61 49 C61 69 47 89 29 106 C14 88 8 65 8 43Z" fill="#26372F"/>
+  <path d="M91 43 C91 29 79 24 64 24 C49 24 38 34 38 49 C38 69 52 89 70 106 C85 88 91 65 91 43Z" fill="#C58D70"/>
+  <path d="M49 32 C43 46 43 63 50 79 C57 63 57 46 49 32Z" fill="#F4F1EA"/>
+</svg>
     <div class="splash-word">Parea<span>.</span></div>
-    <div class="splash-tagline">MEET. SHARE. CONNECT.</div>
+    <div class="splash-tagline">MOVE. MEET. BELONG.</div>
   </div>
 </div>
 
@@ -365,16 +401,16 @@ nav button{background:none;color:var(--mute);flex:1;max-width:100px;padding:8px 
 <div id="v-auth" class="auth-wrap hide">
   <div class="auth-hero">
     <span class="logo brand-lockup" aria-label="Parea">
-  <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-hidden="true">
-    <circle cx="15" cy="10" r="5.2" fill="#26372F"/>
-    <circle cx="32.5" cy="10" r="5.2" fill="#A8755E"/>
-    <path d="M7.8 20.2c0-5.2 4.1-8.1 9.2-8.1 5.7 0 9.6 3.7 9.6 9.2 0 7.1-4.8 14.1-10.2 20.2C10.7 34.8 7.8 27.5 7.8 20.2Z" fill="#26372F"/>
-    <path d="M40.2 20.2c0-5.2-4.1-8.1-9.2-8.1-5.7 0-9.6 3.7-9.6 9.2 0 7.1 4.8 14.1 10.2 20.2 5.7-6.7 8.6-14 8.6-21.3Z" fill="#A8755E" opacity=".96"/>
-    <path d="M23.9 18.1c-2.1 3.8-2.1 8.2-.1 12.8 2-4.6 2-9 .1-12.8Z" fill="#F4F1EA"/>
-  </svg>
+  <svg class="brand-mark" viewBox="0 0 100 110" role="img" aria-hidden="true">
+  <circle cx="27" cy="13" r="9.5" fill="#26372F"/>
+  <circle cx="70" cy="13" r="9.5" fill="#C58D70"/>
+  <path d="M8 43 C8 29 20 24 35 24 C50 24 61 34 61 49 C61 69 47 89 29 106 C14 88 8 65 8 43Z" fill="#26372F"/>
+  <path d="M91 43 C91 29 79 24 64 24 C49 24 38 34 38 49 C38 69 52 89 70 106 C85 88 91 65 91 43Z" fill="#C58D70"/>
+  <path d="M49 32 C43 46 43 63 50 79 C57 63 57 46 49 32Z" fill="#F4F1EA"/>
+</svg>
   <span class="brand-word">Parea<span class="brand-period">.</span></span>
 </span>
-    <p class="m">Meet people in a new city, join local events, and share items nearby.</p>
+    <p class="brand-slogan">MOVE. MEET. BELONG.</p><p class="m">Meet people in a new city, join local events, and share items nearby.</p>
   </div>
   <div class="card">
     <div class="auth-tabs">
@@ -406,13 +442,13 @@ nav button{background:none;color:var(--mute);flex:1;max-width:100px;padding:8px 
 <!-- MAIN APP SHELL (Shown when signed in) -->
 <div id="app-shell" class="hide">
   <header class="top"><span class="logo brand-lockup" aria-label="Parea">
-  <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-hidden="true">
-    <circle cx="15" cy="10" r="5.2" fill="#26372F"/>
-    <circle cx="32.5" cy="10" r="5.2" fill="#A8755E"/>
-    <path d="M7.8 20.2c0-5.2 4.1-8.1 9.2-8.1 5.7 0 9.6 3.7 9.6 9.2 0 7.1-4.8 14.1-10.2 20.2C10.7 34.8 7.8 27.5 7.8 20.2Z" fill="#26372F"/>
-    <path d="M40.2 20.2c0-5.2-4.1-8.1-9.2-8.1-5.7 0-9.6 3.7-9.6 9.2 0 7.1 4.8 14.1 10.2 20.2 5.7-6.7 8.6-14 8.6-21.3Z" fill="#A8755E" opacity=".96"/>
-    <path d="M23.9 18.1c-2.1 3.8-2.1 8.2-.1 12.8 2-4.6 2-9 .1-12.8Z" fill="#F4F1EA"/>
-  </svg>
+  <svg class="brand-mark" viewBox="0 0 100 110" role="img" aria-hidden="true">
+  <circle cx="27" cy="13" r="9.5" fill="#26372F"/>
+  <circle cx="70" cy="13" r="9.5" fill="#C58D70"/>
+  <path d="M8 43 C8 29 20 24 35 24 C50 24 61 34 61 49 C61 69 47 89 29 106 C14 88 8 65 8 43Z" fill="#26372F"/>
+  <path d="M91 43 C91 29 79 24 64 24 C49 24 38 34 38 49 C38 69 52 89 70 106 C85 88 91 65 91 43Z" fill="#C58D70"/>
+  <path d="M49 32 C43 46 43 63 50 79 C57 63 57 46 49 32Z" fill="#F4F1EA"/>
+</svg>
   <span class="brand-word">Parea<span class="brand-period">.</span></span>
 </span><span class="top-actions"><button class="ic" data-a="go" data-id="create" aria-label="Create"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="ic" data-a="go" data-id="chats" aria-label="Messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6a7.5 7.5 0 1 1 17-3.5Z"/></svg></button></span></header>
   <main class="app">
@@ -1101,6 +1137,6 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").ca
 })();
   window.addEventListener("load", () => {
     const splash = document.getElementById("brand-splash");
-    if (splash) setTimeout(() => splash.remove(), 2550);
+    if (splash) setTimeout(() => splash.remove(), 4350);
   });
 </script></body></html>

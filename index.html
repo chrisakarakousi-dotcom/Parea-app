@@ -380,6 +380,114 @@ nav button{background:none;color:var(--mute);flex:1;max-width:100px;padding:8px 
   }
 </style>
 
+
+<style id="parea-reference-match">
+  /* Wordmark and emblem follow the supplied reference composition */
+  .auth-hero .brand-lockup {
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:center!important;
+    align-items:center!important;
+    gap:10px!important;
+    margin:0 auto 4px!important;
+  }
+  .auth-hero .brand-mark {
+    display:block!important;
+    width:112px!important;
+    height:122px!important;
+    margin:0 auto!important;
+  }
+  .auth-hero .brand-word {
+    display:block!important;
+    font-family:"Bodoni Moda",Georgia,serif!important;
+    font-size:5.25rem!important;
+    line-height:.94!important;
+    letter-spacing:-.085em!important;
+    font-weight:800!important;
+  }
+  .auth-hero .brand-slogan {
+    display:block!important;
+    margin:13px auto 16px!important;
+    color:#71816D!important;
+    font-size:.78rem!important;
+    font-weight:500!important;
+    letter-spacing:.25em!important;
+    text-align:center!important;
+  }
+  /* In the app header, match the phone mock-up: wordmark without the emblem */
+  .top .brand-mark { display:none!important; }
+  .top .brand-lockup { gap:0!important; }
+  .top .brand-word {
+    font-family:"Bodoni Moda",Georgia,serif!important;
+    font-size:2.05rem!important;
+    letter-spacing:-.075em!important;
+    font-weight:800!important;
+  }
+  /* Longer, more deliberate opening animation */
+  #brand-splash {
+    animation:splash-away .9s ease 4.0s forwards!important;
+    background:#F4F1EA!important;
+  }
+  .splash-content {
+    animation:reference-reveal 1.45s cubic-bezier(.18,.78,.22,1) .18s both!important;
+  }
+  .splash-mark {
+    width:142px!important;
+    height:156px!important;
+    margin:0 auto 25px!important;
+    animation:reference-mark 1.8s cubic-bezier(.18,.78,.22,1) .12s both!important;
+  }
+  .splash-word {
+    font-family:"Bodoni Moda",Georgia,serif!important;
+    font-size:5.6rem!important;
+    font-weight:800!important;
+    letter-spacing:-.09em!important;
+  }
+  .splash-tagline {
+    margin-top:18px!important;
+    font-size:.76rem!important;
+    letter-spacing:.27em!important;
+    color:#71816D!important;
+    animation:tagline-in .75s ease 2.45s both!important;
+  }
+  .splash-orbit {
+    width:min(94vw,680px)!important;
+    background:radial-gradient(circle,rgba(197,141,112,.17),rgba(197,141,112,0) 69%)!important;
+    animation:orbit-breathe 3.5s ease-in-out infinite alternate!important;
+  }
+  @keyframes reference-reveal {
+    0% { opacity:0; transform:translateY(25px); filter:blur(7px); }
+    65% { opacity:1; transform:translateY(-3px); filter:blur(0); }
+    100% { opacity:1; transform:translateY(0); filter:blur(0); }
+  }
+  @keyframes reference-mark {
+    0% { opacity:0; transform:scale(.62) rotate(-9deg); }
+    58% { opacity:1; transform:scale(1.07) rotate(2deg); }
+    78% { transform:scale(.98) rotate(-.5deg); }
+    100% { opacity:1; transform:scale(1) rotate(0); }
+  }
+  @keyframes tagline-in {
+    from { opacity:0; transform:translateY(10px); letter-spacing:.38em; }
+    to { opacity:1; transform:translateY(0); letter-spacing:.27em; }
+  }
+  @media (prefers-color-scheme:dark) {
+    :root:not([data-theme="light"]) .auth-hero .brand-word,
+    :root:not([data-theme="light"]) .top .brand-word { color:#F0EEE7!important; }
+    :root:not([data-theme="light"]) #brand-splash { background:#171C19!important; }
+    :root:not([data-theme="light"]) .splash-mark path:last-child { fill:#171C19; }
+  }
+  :root[data-theme="dark"] .auth-hero .brand-word,
+  :root[data-theme="dark"] .top .brand-word { color:#F0EEE7!important; }
+  :root[data-theme="dark"] #brand-splash { background:#171C19!important; }
+  :root[data-theme="dark"] .splash-mark path:last-child { fill:#171C19; }
+  @media (prefers-reduced-motion:reduce) {
+    #brand-splash,.splash-content,.splash-mark,.splash-tagline,.splash-orbit {
+      animation:none!important;
+    }
+    #brand-splash { display:none!important; }
+  }
+</style>
+
 </head><body>
 <div id="brand-splash" aria-label="Parea loading" role="status">
   <div class="splash-orbit"></div>
@@ -1137,6 +1245,6 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").ca
 })();
   window.addEventListener("load", () => {
     const splash = document.getElementById("brand-splash");
-    if (splash) setTimeout(() => splash.remove(), 4350);
+    if (splash) setTimeout(() => splash.remove(), 5000);
   });
 </script></body></html>

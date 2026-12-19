@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Parea</title>
 <meta name="description" content="Meet people in a new city, join local events, and rent or share items nearby.">
-<meta name="theme-color" content="#0B6FB8">
+<meta name="theme-color" content="#F4F1EA">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -155,12 +155,225 @@ nav button{background:none;color:var(--mute);flex:1;max-width:100px;padding:8px 
   @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; } }
 </style>
 
+
+<style id="parea-refined-finish">
+  /* A calmer, more grown-up visual identity */
+  :root {
+    --bg:#F4F1EA;
+    --card:#FBFAF7;
+    --ink:#26372F;
+    --mute:#7B837C;
+    --sea:#526D5B;
+    --coral:#A8755E;
+    --olive:#71816D;
+    --line:#E4E0D7;
+    --soft:#ECEAE2;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark) {
+    :root:not([data-theme="light"]) {
+      --bg:#171C19;
+      --card:#202722;
+      --ink:#F0EEE7;
+      --mute:#A5ADA5;
+      --sea:#A8B9A8;
+      --coral:#C9957C;
+      --olive:#A8B9A8;
+      --line:#343D36;
+      --soft:#29332C;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:#171C19; --card:#202722; --ink:#F0EEE7; --mute:#A5ADA5;
+    --sea:#A8B9A8; --coral:#C9957C; --olive:#A8B9A8; --line:#343D36; --soft:#29332C;
+    color-scheme:dark;
+  }
+  :root[data-theme="light"] {
+    --bg:#F4F1EA; --card:#FBFAF7; --ink:#26372F; --mute:#7B837C;
+    --sea:#526D5B; --coral:#A8755E; --olive:#71816D; --line:#E4E0D7; --soft:#ECEAE2;
+    color-scheme:light;
+  }
+  html, body { background:var(--bg); color:var(--ink); }
+  body { font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; letter-spacing:0; }
+  .logo {
+    color:var(--ink)!important;
+    background:none!important;
+    -webkit-text-fill-color:currentColor!important;
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:700;
+    letter-spacing:-.065em!important;
+    line-height:1;
+    position:relative;
+  }
+  .logo::after {
+    content:"";
+    display:inline-block;
+    width:7px;height:7px;
+    margin:0 0 3px 4px;
+    border-radius:50%;
+    background:var(--coral);
+  }
+  .top {
+    background:color-mix(in srgb,var(--bg) 94%,transparent);
+    border-color:var(--line);
+    padding-top:15px;padding-bottom:15px;
+  }
+  .top-actions .ic {
+    background:transparent;
+    border:1px solid var(--line);
+    border-radius:50%;
+  }
+  .top-actions .ic:active { background:var(--soft); }
+  h2 { font-weight:650; letter-spacing:-.045em; }
+  .card {
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:15px;
+    box-shadow:0 3px 14px rgba(37,48,40,.025);
+  }
+  input,textarea,select {
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:11px;
+  }
+  input:focus,textarea:focus,select:focus {
+    outline:2px solid color-mix(in srgb,var(--sea) 35%,transparent);
+    border-color:var(--sea);
+  }
+  button { font-weight:650; border-radius:11px; }
+  .warm {
+    background:var(--sea)!important;
+    color:#fff!important;
+    box-shadow:none;
+  }
+  .warm:hover { filter:brightness(1.06); }
+  .ghost { background:var(--soft); color:var(--ink); }
+  .ring {
+    background:linear-gradient(145deg,#8D9B87,#C4B6A3)!important;
+    padding:2px;
+  }
+  .ring span {
+    background:var(--card)!important;
+    color:var(--sea)!important;
+    border:2px solid var(--bg);
+  }
+  .av {
+    background:#71816D!important;
+    color:#fff!important;
+    font-weight:650;
+  }
+  .tile { font-weight:650; letter-spacing:-.02em; }
+  .tag { background:var(--sea); }
+  .tag.Sell { background:#A8755E; }
+  .tag.Free { background:#71816D; }
+  .stack { height:340px; }
+  .swipe {
+    border-radius:17px;
+    box-shadow:0 8px 24px rgba(25,35,28,.10);
+  }
+  .acts button { border-radius:12px; }
+  .bub { border-radius:14px; }
+  .bub.me { background:var(--sea); }
+  .cal .has { background:var(--sea); }
+  .tabs button[aria-current] { color:var(--sea); box-shadow:inset 0 -2px 0 var(--sea); }
+  nav {
+    background:color-mix(in srgb,var(--bg) 94%,transparent);
+    border-color:var(--line);
+    backdrop-filter:blur(20px);
+  }
+  nav button[aria-current] { color:var(--sea); }
+  nav button.nav-create {
+    background:var(--sea)!important;
+    border-radius:14px;
+    box-shadow:0 3px 10px rgba(40,60,46,.16);
+  }
+  .photo-picker {
+    border:1px dashed color-mix(in srgb,var(--sea) 55%,var(--line));
+    background:var(--soft);
+  }
+  .photo-picker-icon { color:var(--sea); }
+  .auth-hero .logo { font-size:3.1rem; }
+  .auth-hero p { color:var(--mute); }
+  .auth-tabs button { border:1px solid var(--line); }
+  .auth-tabs button:not(.ghost) { background:var(--sea); }
+  .flag { border-left-color:var(--coral); }
+  .flag.ok { border-left-color:var(--sea); }
+  @media (prefers-reduced-motion:no-preference) {
+    button,.card,.photo-picker { transition:background-color .18s ease,border-color .18s ease,filter .18s ease,transform .18s ease; }
+    button:active { transform:scale(.985); }
+  }
+</style>
+
+
+<style id="parea-brand-motion">
+  .brand-lockup { display:inline-flex!important; align-items:center; gap:8px; color:var(--ink)!important; background:none!important; -webkit-text-fill-color:currentColor!important; }
+  .brand-mark { width:32px; height:32px; flex:none; overflow:visible; }
+  .brand-word { font-family:Georgia,"Times New Roman",serif; font-size:1.75rem; font-weight:700; letter-spacing:-.065em; line-height:1; color:var(--ink); }
+  .brand-period { color:var(--coral); }
+  .auth-hero .brand-mark { width:43px; height:43px; }
+  .auth-hero .brand-word { font-size:2.8rem; }
+  .auth-hero .brand-lockup { justify-content:center; gap:10px; }
+  .top .brand-mark { width:28px;height:28px; }
+  .top .brand-word { font-size:1.65rem; }
+  #brand-splash {
+    position:fixed; inset:0; z-index:9999; display:grid; place-items:center;
+    overflow:hidden; background:#F4F1EA; color:#26372F;
+    animation:splash-away .7s ease 1.75s forwards;
+  }
+  .splash-content { display:flex; flex-direction:column; align-items:center; position:relative; z-index:2; animation:brand-arrive .95s cubic-bezier(.2,.8,.2,1) both; }
+  .splash-mark { width:76px;height:76px; margin-bottom:13px; filter:drop-shadow(0 8px 18px rgba(38,55,47,.10)); animation:mark-bloom 1.1s cubic-bezier(.2,.8,.2,1) both; }
+  .splash-word { font:700 3.5rem/1 Georgia,"Times New Roman",serif; letter-spacing:-.075em; }
+  .splash-word span { color:#A8755E; }
+  .splash-tagline { margin-top:13px; font:500 .68rem/1.2 Inter,system-ui,sans-serif; letter-spacing:.22em; color:#71816D; opacity:0; animation:tagline-in .5s ease .55s forwards; }
+  .splash-orbit { position:absolute; width:min(80vw,520px); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,rgba(168,117,94,.12),rgba(168,117,94,0) 68%); animation:orbit-breathe 2.4s ease-in-out infinite alternate; }
+  @keyframes brand-arrive { from { opacity:0; transform:translateY(13px) scale(.97); } to { opacity:1; transform:translateY(0) scale(1); } }
+  @keyframes mark-bloom { 0% { opacity:0; transform:scale(.72) rotate(-8deg); } 65% { opacity:1; transform:scale(1.06) rotate(2deg); } 100% { transform:scale(1) rotate(0); } }
+  @keyframes tagline-in { to { opacity:1; } }
+  @keyframes orbit-breathe { from { transform:scale(.88); opacity:.55; } to { transform:scale(1.12); opacity:1; } }
+  @keyframes splash-away { to { opacity:0; visibility:hidden; pointer-events:none; } }
+  @media (prefers-color-scheme:dark) {
+    :root:not([data-theme="light"]) #brand-splash { background:#171C19; color:#F0EEE7; }
+    :root:not([data-theme="light"]) .splash-mark path:last-child { fill:#171C19; }
+  }
+  :root[data-theme="dark"] #brand-splash { background:#171C19; color:#F0EEE7; }
+  :root[data-theme="dark"] .splash-mark path:last-child { fill:#171C19; }
+  @media (prefers-reduced-motion:reduce) {
+    #brand-splash,.splash-content,.splash-mark,.splash-tagline,.splash-orbit { animation:none!important; }
+    #brand-splash { display:none!important; }
+  }
+</style>
+
 </head><body>
+<div id="brand-splash" aria-label="Parea loading" role="status">
+  <div class="splash-orbit"></div>
+  <div class="splash-content">
+    <svg class="splash-mark" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="15" cy="10" r="5.2" fill="#26372F"/>
+      <circle cx="32.5" cy="10" r="5.2" fill="#A8755E"/>
+      <path d="M7.8 20.2c0-5.2 4.1-8.1 9.2-8.1 5.7 0 9.6 3.7 9.6 9.2 0 7.1-4.8 14.1-10.2 20.2C10.7 34.8 7.8 27.5 7.8 20.2Z" fill="#26372F"/>
+      <path d="M40.2 20.2c0-5.2-4.1-8.1-9.2-8.1-5.7 0-9.6 3.7-9.6 9.2 0 7.1 4.8 14.1 10.2 20.2 5.7-6.7 8.6-14 8.6-21.3Z" fill="#A8755E"/>
+      <path d="M23.9 18.1c-2.1 3.8-2.1 8.2-.1 12.8 2-4.6 2-9 .1-12.8Z" fill="#F4F1EA"/>
+    </svg>
+    <div class="splash-word">Parea<span>.</span></div>
+    <div class="splash-tagline">MEET. SHARE. CONNECT.</div>
+  </div>
+</div>
+
 
 <!-- AUTH SCREEN (Shown when signed out) -->
 <div id="v-auth" class="auth-wrap hide">
   <div class="auth-hero">
-    <div class="logo">Parea</div>
+    <span class="logo brand-lockup" aria-label="Parea">
+  <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-hidden="true">
+    <circle cx="15" cy="10" r="5.2" fill="#26372F"/>
+    <circle cx="32.5" cy="10" r="5.2" fill="#A8755E"/>
+    <path d="M7.8 20.2c0-5.2 4.1-8.1 9.2-8.1 5.7 0 9.6 3.7 9.6 9.2 0 7.1-4.8 14.1-10.2 20.2C10.7 34.8 7.8 27.5 7.8 20.2Z" fill="#26372F"/>
+    <path d="M40.2 20.2c0-5.2-4.1-8.1-9.2-8.1-5.7 0-9.6 3.7-9.6 9.2 0 7.1 4.8 14.1 10.2 20.2 5.7-6.7 8.6-14 8.6-21.3Z" fill="#A8755E" opacity=".96"/>
+    <path d="M23.9 18.1c-2.1 3.8-2.1 8.2-.1 12.8 2-4.6 2-9 .1-12.8Z" fill="#F4F1EA"/>
+  </svg>
+  <span class="brand-word">Parea<span class="brand-period">.</span></span>
+</span>
     <p class="m">Meet people in a new city, join local events, and share items nearby.</p>
   </div>
   <div class="card">
@@ -192,7 +405,16 @@ nav button{background:none;color:var(--mute);flex:1;max-width:100px;padding:8px 
 
 <!-- MAIN APP SHELL (Shown when signed in) -->
 <div id="app-shell" class="hide">
-  <header class="top"><span class="logo">Parea</span><span class="top-actions"><button class="ic" data-a="go" data-id="create" aria-label="Create"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="ic" data-a="go" data-id="chats" aria-label="Messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6a7.5 7.5 0 1 1 17-3.5Z"/></svg></button></span></header>
+  <header class="top"><span class="logo brand-lockup" aria-label="Parea">
+  <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-hidden="true">
+    <circle cx="15" cy="10" r="5.2" fill="#26372F"/>
+    <circle cx="32.5" cy="10" r="5.2" fill="#A8755E"/>
+    <path d="M7.8 20.2c0-5.2 4.1-8.1 9.2-8.1 5.7 0 9.6 3.7 9.6 9.2 0 7.1-4.8 14.1-10.2 20.2C10.7 34.8 7.8 27.5 7.8 20.2Z" fill="#26372F"/>
+    <path d="M40.2 20.2c0-5.2-4.1-8.1-9.2-8.1-5.7 0-9.6 3.7-9.6 9.2 0 7.1 4.8 14.1 10.2 20.2 5.7-6.7 8.6-14 8.6-21.3Z" fill="#A8755E" opacity=".96"/>
+    <path d="M23.9 18.1c-2.1 3.8-2.1 8.2-.1 12.8 2-4.6 2-9 .1-12.8Z" fill="#F4F1EA"/>
+  </svg>
+  <span class="brand-word">Parea<span class="brand-period">.</span></span>
+</span><span class="top-actions"><button class="ic" data-a="go" data-id="create" aria-label="Create"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="ic" data-a="go" data-id="chats" aria-label="Messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6a7.5 7.5 0 1 1 17-3.5Z"/></svg></button></span></header>
   <main class="app">
     <div id="ibanner" class="ibanner hide"><span id="ibanner-txt">Install Parea on your phone</span><span><button class="warm" id="ibtn">Install</button> <button class="ic" id="iclose" aria-label="Dismiss" style="font-size:1rem">✕</button></span></div>
     <p id="note"></p>
@@ -877,4 +1099,8 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").ca
     }
   });
 })();
+  window.addEventListener("load", () => {
+    const splash = document.getElementById("brand-splash");
+    if (splash) setTimeout(() => splash.remove(), 2550);
+  });
 </script></body></html>
